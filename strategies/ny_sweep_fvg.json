@@ -1,0 +1,46 @@
+{
+  "name": "ny_sweep_fvg",
+  "title": "NY/LDN Sweep + CHoCH/CISD + FVG/OB Retrace",
+  "description": "HTF 1H market-structure bias aligned with London/NY killzone liquidity sweeps, LTF 5m CHoCH/CISD/BOS confirmation, and FVG/OB retrace entry.",
+  "symbol": "BTC/USDT:USDT",
+  "ltf": "5m",
+  "htf": "1h",
+  "direction": "both",
+  "detector_params": {
+    "swing_length": 4,
+    "htf_swing_length": 4,
+    "merge_consecutive_fvg": false,
+    "fvg_mitigation_mode": "ce",
+    "ob_mitigation_mode": "touch",
+    "min_fvg_pct": 0.0
+  },
+  "filters": {
+    "use_htf_bias": true,
+    "killzones": ["london", "ny_am", "ny_pm"],
+    "require_liquidity_sweep": true,
+    "sweep_lookback_bars": 24,
+    "confirmation_types": ["CHoCH", "CISD", "BOS"],
+    "confirmation_lookback_bars": 18
+  },
+  "entry": {
+    "array_types": ["FVG", "OB"],
+    "entry_level": "edge",
+    "max_wait_bars": 14,
+    "allow_multiple_open": false
+  },
+  "risk": {
+    "sl_mode": "swing_or_zone",
+    "sl_buffer_pct": 0.0005,
+    "tp_mode": "fixed_rr",
+    "rr_ratio": 2.0,
+    "opposing_liquidity_min_rr": 1.5,
+    "max_bars_in_trade": 96,
+    "risk_per_trade_pct": 1.0,
+    "initial_equity": 10000.0
+  },
+  "execution": {
+    "entry_fee_bps": 2.0,
+    "exit_fee_bps": 5.0,
+    "slippage_bps": 2.0
+  }
+}

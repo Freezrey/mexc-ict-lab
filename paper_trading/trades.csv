@@ -1,0 +1,1 @@
+id,symbol,direction,signal_time,entry_time,exit_time,entry_price,sl_price,tp_price,exit_price,exit_reason,contracts,base_qty,notional_usd,max_leverage,initial_margin_usd,risk_usd,gross_pnl_usd,total_fees_usd,funding_usd,net_pnl_usd,net_r,wallet_after,entry_reason,sl_reason

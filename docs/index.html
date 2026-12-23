@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MEXC Paper Trade Dashboard — $50 Cross-Margin</title>
+  <script src="https://unpkg.com/lightweight-charts@5.0.8/dist/lightweight-charts.standalone.production.js"></script>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --card: #111827;
+      --border: #1e293b;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --green: #10b981;
+      --red: #f43f5e;
+      --blue: #3b82f6;
+      --amber: #f59e0b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 14px;
+      line-height: 1.4;
+    }
+    .wrap { max-width: 1280px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+    header {
+      background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+      padding: 12px 16px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+    }
+    .brand h1 { font-size: 16px; font-weight: 700; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .pill {
+      font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em;
+      padding: 3px 8px; border-radius: 999px; border: 1px solid var(--border); display: inline-flex; align-items: center; gap: 4px;
+    }
+    .pill.bull { background: rgba(16,185,129,.15); color: #34d399; border-color: rgba(16,185,129,.4); }
+    .pill.bear { background: rgba(244,63,94,.15); color: #fb7185; border-color: rgba(244,63,94,.4); }
+    .pill.info { background: rgba(59,130,246,.15); color: #60a5fa; border-color: rgba(59,130,246,.4); }
+    .pill.warn { background: rgba(245,158,11,.15); color: #fbbf24; border-color: rgba(245,158,11,.4); }
+    .btn {
+      background: #1e293b; color: var(--text); border: 1px solid #334155; border-radius: 6px;
+      padding: 6px 12px; font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+    .btn:hover { background: #334155; }
+    .btn.primary { background: #2563eb; border-color: #3b82f6; }
+    .btn.primary:hover { background: #1d4ed8; }
+    .kpis {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 10px;
+    }
+    .kpi {
+      background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 12px;
+    }
+    .kpi .lbl { font-size: 10px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+    .kpi .val { font-size: 20px; font-weight: 700; margin-top: 4px; font-variant-numeric: tabular-nums; }
+    .kpi .hint { font-size: 11px; color: var(--muted); margin-top: 2px; font-variant-numeric: tabular-nums; }
+    .pos { color: #34d399; }
+    .neg { color: #fb7185; }
+    .grid-main {
+      display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 12px;
+    }
+    @media (max-width: 960px) { .grid-main { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; display: flex; flex-direction: column;
+    }
+    .card-h {
+      padding: 10px 14px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+      font-size: 12px; font-weight: 600;
+    }
+    #price-chart { width: 100%; height: 360px; }
+    #equity-chart { width: 100%; height: 220px; }
+    .reason-box {
+      padding: 10px 14px; border-top: 1px solid var(--border); font-size: 11px; color: #cbd5e1;
+      display: grid; gap: 4px; background: #0f1623;
+    }
+    .reason-box .k { font-weight: 700; margin-right: 6px; }
+    .tabs { display: flex; gap: 6px; padding: 10px 14px 0; border-bottom: 1px solid var(--border); }
+    .tab {
+      background: transparent; border: none; color: var(--muted); padding: 8px 10px; font-size: 12px;
+      font-weight: 600; cursor: pointer; border-bottom: 2px solid transparent;
+    }
+    .tab.active { color: var(--text); border-bottom-color: var(--blue); }
+    .table-wrap { overflow-x: auto; max-height: 310px; }
+    table { width: 100%; border-collapse: collapse; font-size: 11px; font-variant-numeric: tabular-nums; }
+    th {
+      text-align: left; padding: 8px 10px; color: var(--muted); font-weight: 600;
+      border-bottom: 1px solid var(--border); position: sticky; top: 0; background: var(--card); white-space: nowrap;
+    }
+    td { padding: 8px 10px; border-bottom: 1px solid rgba(30,41,59,.7); white-space: nowrap; }
+    tr.click { cursor: pointer; }
+    tr.click:hover { background: rgba(59,130,246,.08); }
+    tr.sel { background: rgba(59,130,246,.18); }
+    .empty { padding: 24px; text-align: center; color: var(--muted); font-size: 12px; }
+    .notes { font-size: 11px; color: var(--muted); padding: 8px 14px; border-top: 1px solid var(--border); }
+    .liq-banner {
+      background: rgba(244,63,94,.2); border: 1px solid #f43f5e; color: #fecdd3;
+      padding: 10px 14px; border-radius: 8px; font-size: 12px; font-weight: 600; display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div id="liq-banner" class="liq-banner">⚠️ Cross-Margin Liquidation Triggered — paper wallet reached $0.00. Reset to restart.</div>
+
+    <header>
+      <div class="brand">
+        <h1>
+          MEXC Paper Trade Dashboard
+          <span class="pill info">CROSS MARGIN • MAX LEV • $1 SL</span>
+          <span id="btc-pill" class="pill">BTC 1D: --</span>
+        </h1>
+        <div class="sub" id="sub-info">Loading live simulation snapshot...</div>
+      </div>
+      <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+        <span id="last-scan" class="sub">Last scan: --</span>
+        <button class="btn primary" id="refresh-btn">Refresh Data</button>
+      </div>
+    </header>
+
+    <section class="kpis" id="kpis"></section>
+
+    <section class="grid-main">
+      <div class="card">
+        <div class="card-h">
+          <span id="chart-title">Chart: Loading...</span>
+          <span id="chart-meta" class="sub"></span>
+        </div>
+        <div id="price-chart"></div>
+        <div class="reason-box" id="reason-box">Select any running, pending, or closed trade below to inspect its Entry, SL, TP, and MEXC contract sizing.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-h">
+          <span>Equity Curve ($50 Start)</span>
+          <span id="eq-meta" class="sub"></span>
+        </div>
+        <div id="equity-chart"></div>
+        <div class="notes" id="notes-box">No scanner warnings yet.</div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="tabs">
+        <button class="tab active" data-tab="open" id="tab-open">Running (0/3)</button>
+        <button class="tab" data-tab="pending" id="tab-pending">Pending Limits (0)</button>
+        <button class="tab" data-tab="closed" id="tab-closed">Closed Trades (0)</button>
+      </div>
+      <div class="table-wrap" id="table-container"></div>
+    </section>
+  </div>
+
+  <script>
+    let DATA = null;
+    let ACTIVE_TAB = 'open';
+    let SELECTED_KEY = null;
+    let SELECTED_SYM = null;
+    let priceChart = null;
+    let priceSeries = null;
+    let priceLines = [];
+    let eqChart = null;
+    let eqSeries = null;
+
+    const fmtUtc = (ts) => ts ? new Date(ts * 1000).toISOString().replace('T', ' ').slice(5, 16) + ' UTC' : '--';
+    const fmtP = (p) => {
+      if (p === null || p === undefined || isNaN(p)) return '--';
+      const n = Number(p);
+      if (n >= 1000) return n.toFixed(1);
+      if (n >= 10) return n.toFixed(2);
+      if (n >= 0.1) return n.toFixed(4);
+      return n.toFixed(6);
+    };
+    const fmtUsd = (v, sign = false) => {
+      const n = Number(v || 0);
+      const s = sign && n > 0 ? '+' : (n < 0 ? '-' : '');
+      return `${s}$${Math.abs(n).toFixed(2)}`;
+    };
+
+    function initCharts() {
+      const pc = document.getElementById('price-chart');
+      priceChart = LightweightCharts.createChart(pc, {
+        layout: { background: { color: '#0b0f17' }, textColor: '#94a3b8' },
+        grid: { vertLines: { color: '#161f30' }, horzLines: { color: '#161f30' } },
+        timeScale: { timeVisible: true, secondsVisible: false, borderColor: '#1e293b' },
+        rightPriceScale: { borderColor: '#1e293b' },
+        crosshair: { mode: LightweightCharts.CrosshairMode.Normal },
+      });
+      priceSeries = priceChart.addSeries(LightweightCharts.CandlestickSeries, {
+        upColor: '#10b981', downColor: '#f43f5e', borderVisible: false,
+        wickUpColor: '#10b981', wickDownColor: '#f43f5e',
+      });
+
+      const ec = document.getElementById('equity-chart');
+      eqChart = LightweightCharts.createChart(ec, {
+        layout: { background: { color: '#0b0f17' }, textColor: '#94a3b8' },
+        grid: { vertLines: { color: '#161f30' }, horzLines: { color: '#161f30' } },
+        timeScale: { timeVisible: true, secondsVisible: false, borderColor: '#1e293b' },
+        rightPriceScale: { borderColor: '#1e293b' },
+      });
+      eqSeries = eqChart.addSeries(LightweightCharts.AreaSeries, {
+        lineColor: '#3b82f6', topColor: 'rgba(59,130,246,0.32)', bottomColor: 'rgba(59,130,246,0.02)', lineWidth: 2,
+      });
+
+      window.addEventListener('resize', () => {
+        priceChart.applyOptions({ width: pc.clientWidth });
+        eqChart.applyOptions({ width: ec.clientWidth });
+      });
+    }
+
+    function clearPriceLines() {
+      for (const pl of priceLines) priceSeries.removePriceLine(pl);
+      priceLines = [];
+    }
+
+    function renderChartForItem(item, kind) {
+      if (!DATA) return;
+      const sym = item ? item.symbol : (SELECTED_SYM || 'BTC/USDT:USDT');
+      const chartObj = (DATA.charts || {})[sym] || (DATA.charts || {})['BTC/USDT:USDT'];
+      clearPriceLines();
+      if (!chartObj || !chartObj.candles || !chartObj.candles.length) {
+        document.getElementById('chart-title').textContent = `Chart: ${sym} (no candles cached)`;
+        priceSeries.setData([]);
+        return;
+      }
+      document.getElementById('chart-title').textContent = item
+        ? `${sym} (${chartObj.timeframe}) — ${item.direction.toUpperCase()} ${kind.toUpperCase()}`
+        : `${sym} (${chartObj.timeframe}) — Live Reference Chart`;
+      document.getElementById('chart-meta').textContent = `${chartObj.candles.length} closed bars`;
+
+      priceSeries.setData(chartObj.candles.map(c => ({ time: c.time, open: c.open, high: c.high, low: c.low, close: c.close })));
+
+      // Subtle active FVG midpoint guides
+      for (const f of (chartObj.fvgs || []).slice(-6)) {
+        const mid = (f.top + f.bottom) / 2;
+        priceLines.push(priceSeries.createPriceLine({
+          price: mid, color: f.direction === 'bullish' ? 'rgba(16,185,129,0.28)' : 'rgba(244,63,94,0.28)',
+          lineWidth: 1, lineStyle: LightweightCharts.LineStyle.Dotted, axisLabelVisible: false,
+          title: `${f.direction === 'bullish' ? 'B' : 'S'}-FVG`,
+        }));
+      }
+
+      const rb = document.getElementById('reason-box');
+      if (item) {
+        priceLines.push(priceSeries.createPriceLine({
+          price: Number(item.entry_price), color: '#3b82f6', lineWidth: 2,
+          lineStyle: kind === 'pending' ? LightweightCharts.LineStyle.Dashed : LightweightCharts.LineStyle.Solid,
+          axisLabelVisible: true, title: kind === 'pending' ? 'LIMIT' : 'ENTRY',
+        }));
+        priceLines.push(priceSeries.createPriceLine({
+          price: Number(item.sl_price), color: '#f43f5e', lineWidth: 2,
+          lineStyle: LightweightCharts.LineStyle.Solid, axisLabelVisible: true, title: 'SL ($1)',
+        }));
+        priceLines.push(priceSeries.createPriceLine({
+          price: Number(item.tp_price), color: '#10b981', lineWidth: 2,
+          lineStyle: LightweightCharts.LineStyle.Solid, axisLabelVisible: true, title: 'TP 4.5R',
+        }));
+
+        const notl = item.notional_usd ?? item.est_notional_usd ?? 0;
+        const mgn = item.initial_margin_usd ?? item.est_margin_usd ?? 0;
+        const ctr = item.contracts ?? item.est_contracts ?? 0;
+        rb.innerHTML = `
+          <div><span class="k" style="color:#60a5fa">Entry:</span>${item.entry_reason || item.entry_label}</div>
+          <div><span class="k" style="color:#fb7185">SL:</span>${item.sl_reason || item.sl_anchor_label}</div>
+          <div><span class="k" style="color:#34d399">TP:</span>${item.tp_reason || item.tp_label}</div>
+          <div style="color:#94a3b8; margin-top:2px">
+            MEXC Cross Sizing: <strong style="color:#f1f5f9">${ctr} contracts</strong> •
+            Notional <strong style="color:#f1f5f9">${fmtUsd(notl)}</strong> •
+            Max Lev <strong style="color:#f1f5f9">${Number(item.max_leverage || 50).toFixed(0)}x</strong> •
+            Margin <strong style="color:#f1f5f9">${fmtUsd(mgn)}</strong>
+            ${item.funding_usd !== undefined ? ` • Funding <strong style="color:#f1f5f9">${fmtUsd(-Number(item.funding_usd), true)}</strong>` : ''}
+          </div>
+        `;
+      } else {
+        rb.innerHTML = `<div>No active trade selected. Showing live <strong>${sym}</strong> 1H reference chart with active FVGs. Click any row below once setups trigger.</div>`;
+      }
+      priceChart.timeScale().fitContent();
+    }
+
+    function renderKpis() {
+      const m = DATA.metrics;
+      const cards = [
+        { lbl: 'Wallet Balance', val: fmtUsd(m.wallet_balance), hint: `Start ${fmtUsd(m.initial_equity)}`, cls: '' },
+        { lbl: 'Total Equity (Live)', val: fmtUsd(m.total_equity), hint: `uPnL ${fmtUsd(m.unrealized_pnl_usd, true)}`, cls: m.total_equity >= m.initial_equity ? 'pos' : 'neg' },
+        { lbl: 'Net Profit / Loss', val: fmtUsd(m.net_usd, true), hint: `${m.net_pct >= 0 ? '+' : ''}${m.net_pct}%`, cls: m.net_usd >= 0 ? 'pos' : 'neg' },
+        { lbl: 'Cross Margin (Used / Free)', val: `${fmtUsd(m.used_margin_usd)} / ${fmtUsd(m.free_margin_usd)}`, hint: `Notional ${fmtUsd(m.total_notional_usd)} (${m.effective_leverage}x)`, cls: '' },
+        { lbl: 'Win Rate & PF', val: `${m.win_rate}%`, hint: `${m.wins}W / ${m.losses}L • PF ${m.profit_factor ?? '∞'}`, cls: '' },
+        { lbl: 'Max Dip • Fees • Funding', val: fmtUsd(m.max_drawdown_usd), hint: `${m.max_drawdown_pct}% DD • Fee ${fmtUsd(m.total_fees_usd)} • Fund ${fmtUsd(-m.total_funding_usd, true)}`, cls: m.max_drawdown_pct > 25 ? 'neg' : '' },
+      ];
+      document.getElementById('kpis').innerHTML = cards.map(c =>
+        `<div class="kpi"><div class="lbl">${c.lbl}</div><div class="val ${c.cls}">${c.val}</div><div class="hint">${c.hint}</div></div>`
+      ).join('');
+    }
+
+    function renderTable() {
+      document.getElementById('tab-open').textContent = `Running (${DATA.open_positions.length}/${DATA.max_open})`;
+      document.getElementById('tab-pending').textContent = `Pending Limits (${DATA.pending_orders.length})`;
+      document.getElementById('tab-closed').textContent = `Closed Trades (${DATA.closed_trades.length})`;
+
+      const tc = document.getElementById('table-container');
+      let rows = [];
+      if (ACTIVE_TAB === 'open') rows = DATA.open_positions;
+      else if (ACTIVE_TAB === 'pending') rows = DATA.pending_orders;
+      else rows = DATA.closed_trades;
+
+      if (!rows.length) {
+        tc.innerHTML = `<div class="empty">No ${ACTIVE_TAB} paper trades yet. Scanner checks closed 1H candles across Top ${DATA.watchlist_count} crypto coins.</div>`;
+        return;
+      }
+
+      if (ACTIVE_TAB === 'open') {
+        tc.innerHTML = `<table><thead><tr>
+          <th>#</th><th>Symbol</th><th>Side</th><th>Entry</th><th>Mark</th><th>SL</th><th>TP</th><th>Notional</th><th>Lev</th><th>Margin</th><th>uPnL</th><th>Entered</th>
+        </tr></thead><tbody>${rows.map(p => {
+          const k = `open:${p.id}`;
+          const cls = (p.unrealized_pnl_usd || 0) >= 0 ? 'pos' : 'neg';
+          return `<tr class="click ${SELECTED_KEY === k ? 'sel' : ''}" data-kind="open" data-id="${p.id}">
+            <td>${p.id}</td><td><strong>${p.symbol.split('/')[0]}</strong></td>
+            <td class="${p.direction==='long'?'pos':'neg'}">${p.direction.toUpperCase()}</td>
+            <td>${fmtP(p.entry_price)}</td><td>${fmtP(p.mark_price)}</td>
+            <td>${fmtP(p.sl_price)}</td><td>${fmtP(p.tp_price)}</td>
+            <td>${fmtUsd(p.notional_usd)}</td><td>${Number(p.max_leverage).toFixed(0)}x</td>
+            <td>${fmtUsd(p.initial_margin_usd)}</td>
+            <td class="${cls}"><strong>${fmtUsd(p.unrealized_pnl_usd, true)}</strong> (${(p.unrealized_r||0)>=0?'+':''}${(p.unrealized_r||0).toFixed(2)}R)</td>
+            <td>${fmtUtc(p.entry_time)}</td></tr>`;
+        }).join('')}</tbody></table>`;
+      } else if (ACTIVE_TAB === 'pending') {
+        tc.innerHTML = `<table><thead><tr>
+          <th>ID</th><th>Symbol</th><th>Side</th><th>Limit Entry</th><th>SL</th><th>TP</th><th>Est. Notional</th><th>Lev</th><th>Zone</th><th>Signal Time</th><th>Expires</th>
+        </tr></thead><tbody>${rows.map(o => {
+          const k = `pending:${o.id}`;
+          return `<tr class="click ${SELECTED_KEY === k ? 'sel' : ''}" data-kind="pending" data-id="${o.id}">
+            <td>${o.id}</td><td><strong>${o.symbol.split('/')[0]}</strong></td>
+            <td class="${o.direction==='long'?'pos':'neg'}">${o.direction.toUpperCase()}</td>
+            <td>${fmtP(o.entry_price)}</td><td>${fmtP(o.sl_price)}</td><td>${fmtP(o.tp_price)}</td>
+            <td>${fmtUsd(o.est_notional_usd)}</td><td>${Number(o.max_leverage).toFixed(0)}x</td>
+            <td>${o.zone_type} CE</td><td>${fmtUtc(o.signal_time)}</td><td>${fmtUtc(o.expire_time)}</td></tr>`;
+        }).join('')}</tbody></table>`;
+      } else {
+        tc.innerHTML = `<table><thead><tr>
+          <th>#</th><th>Symbol</th><th>Side</th><th>Entry</th><th>Exit</th><th>Result</th><th>Net PnL</th><th>Net R</th><th>Fees</th><th>Funding</th><th>Closed</th>
+        </tr></thead><tbody>${rows.map(t => {
+          const k = `closed:${t.id}`;
+          const cls = Number(t.net_pnl_usd) >= 0 ? 'pos' : 'neg';
+          return `<tr class="click ${SELECTED_KEY === k ? 'sel' : ''}" data-kind="closed" data-id="${t.id}">
+            <td>${t.id}</td><td><strong>${t.symbol.split('/')[0]}</strong></td>
+            <td class="${t.direction==='long'?'pos':'neg'}">${t.direction.toUpperCase()}</td>
+            <td>${fmtP(t.entry_price)}</td><td>${fmtP(t.exit_price)}</td>
+            <td>${t.exit_reason}</td>
+            <td class="${cls}"><strong>${fmtUsd(t.net_pnl_usd, true)}</strong></td>
+            <td class="${cls}">${Number(t.net_r)>=0?'+':''}${Number(t.net_r).toFixed(2)}R</td>
+            <td>${fmtUsd(t.total_fees_usd)}</td><td>${fmtUsd(-Number(t.funding_usd||0), true)}</td>
+            <td>${fmtUtc(t.exit_time)}</td></tr>`;
+        }).join('')}</tbody></table>`;
+      }
+
+      tc.querySelectorAll('tr.click').forEach(tr => {
+        tr.addEventListener('click', () => {
+          const kind = tr.dataset.kind;
+          const id = tr.dataset.id;
+          SELECTED_KEY = `${kind}:${id}`;
+          const arr = kind === 'open' ? DATA.open_positions : (kind === 'pending' ? DATA.pending_orders : DATA.closed_trades);
+          const item = arr.find(x => String(x.id) === String(id));
+          if (item) SELECTED_SYM = item.symbol;
+          renderTable();
+          renderChartForItem(item, kind);
+        });
+      });
+    }
+
+    function renderAll() {
+      document.getElementById('sub-info').textContent = `${DATA.strategy_title || DATA.strategy_name} • Watchlist: ${DATA.watchlist_count} crypto perps • Scan #${DATA.scan_count || 0}`;
+      document.getElementById('last-scan').textContent = `Last scan: ${fmtUtc(DATA.last_scan_at)}`;
+      document.getElementById('liq-banner').style.display = DATA.metrics.liquidated ? 'block' : 'none';
+
+      const bm = DATA.btc_macro || {};
+      const bp = document.getElementById('btc-pill');
+      if (bm.bias === 'bullish') {
+        bp.className = 'pill bull';
+        bp.textContent = `BTC 1D: LONGS ONLY ($${bm.close} > $${bm.ema})`;
+      } else if (bm.bias === 'bearish') {
+        bp.className = 'pill bear';
+        bp.textContent = `BTC 1D: SHORTS ONLY ($${bm.close} < $${bm.ema})`;
+      } else {
+        bp.className = 'pill warn';
+        bp.textContent = 'BTC 1D: --';
+      }
+
+      renderKpis();
+
+      // Equity curve (deduplicate ascending time)
+      const pts = [];
+      let lastT = -1;
+      for (const p of (DATA.equity_curve || [])) {
+        if (p.time > lastT) {
+          pts.push({ time: p.time, value: Number(p.equity) });
+          lastT = p.time;
+        }
+      }
+      if (pts.length === 1) pts.push({ time: pts[0].time + 3600, value: pts[0].value });
+      eqSeries.setData(pts);
+      eqChart.timeScale().fitContent();
+      document.getElementById('eq-meta').textContent = `${pts.length} snapshots`;
+
+      const nb = document.getElementById('notes-box');
+      if (DATA.skipped_notes && DATA.skipped_notes.length) {
+        nb.innerHTML = '<strong>Recent Scanner Notes:</strong><br>' + DATA.skipped_notes.slice(-5).map(x => `• ${x}`).join('<br>');
+      } else {
+        nb.textContent = `Active watchlist: ${DATA.watchlist_count} Top crypto-only MEXC perpetuals. Funding applies every 8h (00/08/16 UTC).`;
+      }
+
+      // Default chart item selection
+      let defaultItem = null, defaultKind = 'open';
+      if (DATA.open_positions.length) { defaultItem = DATA.open_positions[0]; defaultKind = 'open'; SELECTED_KEY = `open:${defaultItem.id}`; }
+      else if (DATA.pending_orders.length) { defaultItem = DATA.pending_orders[0]; defaultKind = 'pending'; SELECTED_KEY = `pending:${defaultItem.id}`; }
+      else if (DATA.closed_trades.length) { defaultItem = DATA.closed_trades[0]; defaultKind = 'closed'; SELECTED_KEY = `closed:${defaultItem.id}`; }
+
+      renderTable();
+      renderChartForItem(defaultItem, defaultKind);
+    }
+
+    async function loadData() {
+      try {
+        const res = await fetch(`./data/dashboard.json?t=${Date.now()}`);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        DATA = await res.json();
+        renderAll();
+      } catch (err) {
+        document.getElementById('sub-info').textContent = `Could not load dashboard.json (${err.message}). Run paper_trader.py first.`;
+      }
+    }
+
+    document.querySelectorAll('.tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        ACTIVE_TAB = btn.dataset.tab;
+        renderTable();
+      });
+    });
+    document.getElementById('refresh-btn').addEventListener('click', loadData);
+
+    initCharts();
+    loadData();
+  </script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+{
+  "name": "ict_2022_1h_1d_ce",
+  "title": "ICT 2022 CE Sniper (1H / 1D, 4.5R — 6/6 Pairs)",
+  "description": "Multi-pair validated high-R:R swing model: 1D BOS/CHoCH directional bias + 24/7 1H swing liquidity sweep + CHoCH/CISD/BOS confirmation + 50% CE FVG/OB limit entry (>=0.20% FVG), structural SL, 4.5R target. Validated 6/6 pairs profitable (BTC, ETH, SOL, SUI, XRP, DOGE) across 2,000 1H bars (~83 days), PF 2.056, expR +0.7555R.",
+  "symbol": "BTC/USDT:USDT",
+  "ltf": "1h",
+  "htf": "1d",
+  "direction": "both",
+  "detector_params": {
+    "swing_length": 4,
+    "htf_swing_length": 3,
+    "merge_consecutive_fvg": false,
+    "fvg_mitigation_mode": "full",
+    "ob_mitigation_mode": "touch",
+    "min_fvg_pct": 0.002
+  },
+  "filters": {
+    "use_htf_bias": true,
+    "htf_bias_mode": "structure",
+    "htf_fvg_tap_lookback_bars": 24,
+    "killzones": ["asia", "london", "ny_am", "ny_pm", "off_session"],
+    "require_liquidity_sweep": true,
+    "sweep_type": "swing",
+    "sweep_lookback_bars": 18,
+    "confirmation_types": ["CHoCH", "CISD", "BOS"],
+    "confirmation_lookback_bars": 12,
+    "require_ltf_zone_tap": false,
+    "ltf_zone_tap_lookback_bars": 24
+  },
+  "entry": {
+    "entry_mode": "limit_retrace",
+    "array_types": ["FVG", "OB"],
+    "entry_level": "ce",
+    "max_wait_bars": 18,
+    "allow_multiple_open": false
+  },
+  "risk": {
+    "sl_mode": "swing_or_zone",
+    "sl_buffer_pct": 0.001,
+    "tp_mode": "fixed_rr",
+    "rr_ratio": 4.5,
+    "opposing_liquidity_min_rr": 3.0,
+    "max_bars_in_trade": 168,
+    "risk_per_trade_pct": 1.0,
+    "initial_equity": 10000.0
+  },
+  "execution": {
+    "entry_fee_bps": 2.0,
+    "exit_fee_bps": 5.0,
+    "slippage_bps": 2.0
+  }
+}

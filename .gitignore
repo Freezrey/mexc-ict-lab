@@ -1,0 +1,21 @@
+# Python
+backend/.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Cached market data
+backend/cache/*.parquet
+backend/cache/*.csv
+
+# Node / Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/*.tsbuildinfo
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.env
+.env.*

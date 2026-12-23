@@ -1,0 +1,69 @@
+{
+  "name": "ict_2022_1h_1d_filtered_50usd",
+  "title": "ICT 2022 CE Filtered ($50 / $1 Risk, 4.5R)",
+  "description": "Filtered version of ICT 2022 CE Sniper (1H/1D) sized for a $50 Cross-Margin account risking $1 fixed SL loss per trade. Uses 3 independent causal filters (BTC 1D EMA-20, Sweep Vol >= 1.3x, ICT Premium/Discount 50% EQ) + 0.8% min SL floor (caps position size around ~$118 max) + Fixed 4.5R target. Passed 180-day Top-30 testing (6/6 months positive, $50 -> $106.11 with funding, DD $10.20, max 3 open).",
+  "symbol": "BTC/USDT:USDT",
+  "ltf": "1h",
+  "htf": "1d",
+  "direction": "both",
+  "detector_params": {
+    "swing_length": 4,
+    "htf_swing_length": 3,
+    "merge_consecutive_fvg": false,
+    "fvg_mitigation_mode": "full",
+    "ob_mitigation_mode": "touch",
+    "min_fvg_pct": 0.002
+  },
+  "filters": {
+    "use_htf_bias": true,
+    "htf_bias_mode": "structure",
+    "htf_fvg_tap_lookback_bars": 24,
+    "killzones": ["asia", "london", "ny_am", "ny_pm", "off_session"],
+    "require_liquidity_sweep": true,
+    "sweep_type": "swing",
+    "sweep_lookback_bars": 18,
+    "confirmation_types": ["CHoCH", "CISD", "BOS"],
+    "confirmation_lookback_bars": 12,
+    "require_ltf_zone_tap": false,
+    "ltf_zone_tap_lookback_bars": 24,
+    "require_premium_discount": true,
+    "require_ote": false,
+    "min_displacement_body_ratio": 0.0,
+    "min_displacement_atr_mult": 0.0,
+    "min_adx": 0.0,
+    "require_ema_alignment": false,
+    "ema_fast_period": 20,
+    "ema_slow_period": 50,
+    "require_btc_macro_filter": true,
+    "btc_macro_tf": "1d",
+    "btc_macro_ema_period": 20,
+    "min_sweep_vol_ratio": 1.3
+  },
+  "entry": {
+    "entry_mode": "limit_retrace",
+    "array_types": ["FVG", "OB"],
+    "entry_level": "ce",
+    "max_wait_bars": 18,
+    "allow_multiple_open": false
+  },
+  "risk": {
+    "sl_mode": "swing_or_zone",
+    "sl_buffer_pct": 0.001,
+    "tp_mode": "fixed_rr",
+    "rr_ratio": 4.5,
+    "opposing_liquidity_min_rr": 3.0,
+    "sd_level": 4.0,
+    "sd_lookback_bars": 24,
+    "sd_min_rr": 1.5,
+    "max_bars_in_trade": 168,
+    "min_sl_pct": 0.008,
+    "risk_per_trade_pct": 2.0,
+    "fixed_risk_usd": 1.0,
+    "initial_equity": 50.0
+  },
+  "execution": {
+    "entry_fee_bps": 2.0,
+    "exit_fee_bps": 5.0,
+    "slippage_bps": 2.0
+  }
+}

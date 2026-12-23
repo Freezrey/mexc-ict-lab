@@ -1,0 +1,55 @@
+{
+  "name": "crt_mtf_fvg_ob_sweep",
+  "title": "MTF CRT Sweep + Engulfing OB/FVG Retrace (SUI)",
+  "description": "Extracted from Facebook.mp4 (SUIUSDT.P MEXC trade dissection): HTF 4H FVG tap gate, single-candle CRT sweep, LTF 15m FVG/OB tap, CISD/CHoCH market-on-confirm entry, tight SL beyond sweep/zone, and -4.0 SD manipulation-leg Fib projection TP.",
+  "symbol": "SUI/USDT:USDT",
+  "ltf": "15m",
+  "htf": "4h",
+  "direction": "both",
+  "detector_params": {
+    "swing_length": 2,
+    "htf_swing_length": 3,
+    "merge_consecutive_fvg": false,
+    "fvg_mitigation_mode": "ce",
+    "ob_mitigation_mode": "touch",
+    "min_fvg_pct": 0.0
+  },
+  "filters": {
+    "use_htf_bias": true,
+    "htf_bias_mode": "fvg_tap",
+    "htf_fvg_tap_lookback_bars": 24,
+    "killzones": ["asia", "london", "ny_am", "ny_pm", "off_session"],
+    "require_liquidity_sweep": true,
+    "sweep_type": "crt",
+    "sweep_lookback_bars": 6,
+    "confirmation_types": ["CISD", "CHoCH"],
+    "confirmation_lookback_bars": 6,
+    "require_ltf_zone_tap": true,
+    "ltf_zone_tap_lookback_bars": 24
+  },
+  "entry": {
+    "entry_mode": "market_on_confirm",
+    "array_types": ["FVG", "OB"],
+    "entry_level": "edge",
+    "max_wait_bars": 10,
+    "allow_multiple_open": false
+  },
+  "risk": {
+    "sl_mode": "swing_or_zone",
+    "sl_buffer_pct": 0.001,
+    "tp_mode": "sd_projection",
+    "rr_ratio": 4.5,
+    "opposing_liquidity_min_rr": 2.5,
+    "sd_level": 4.0,
+    "sd_lookback_bars": 24,
+    "sd_min_rr": 2.0,
+    "max_bars_in_trade": 144,
+    "risk_per_trade_pct": 1.0,
+    "initial_equity": 10000.0
+  },
+  "execution": {
+    "entry_fee_bps": 2.0,
+    "exit_fee_bps": 5.0,
+    "slippage_bps": 2.0
+  }
+}

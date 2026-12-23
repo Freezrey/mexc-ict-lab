@@ -1,0 +1,60 @@
+{
+  "name": "mtf6_10r_edge_2of3",
+  "title": "6-TF 10R Edge Retrace (1w·1d·4h → 30m·15m·5m)",
+  "description": "Multi-HTF (1w+1d+4h, 2/3 structure aligned) + Multi-LTF (30m+15m, 2/2 structure aligned) + 5m swing liquidity sweep + CHoCH/CISD/BOS + FVG/OB edge limit retrace, 0.25%-1.5% SL bounds, 10R target. Benchmarked across 6 MEXC pairs (36,000 5m bars): 70 trades, 14.3% WR, avgW +9.88R, PF 1.448, expR +0.4362R, 4/6 pairs profitable.",
+  "symbol": "BTC/USDT:USDT",
+  "ltf": "5m",
+  "htf": "4h",
+  "htf_timeframes": ["1w", "1d", "4h"],
+  "ltf_confirm_timeframes": ["30m", "15m"],
+  "direction": "both",
+  "detector_params": {
+    "swing_length": 4,
+    "htf_swing_length": 3,
+    "merge_consecutive_fvg": false,
+    "fvg_mitigation_mode": "ce",
+    "ob_mitigation_mode": "touch",
+    "min_fvg_pct": 0.001
+  },
+  "filters": {
+    "use_htf_bias": true,
+    "htf_bias_mode": "structure",
+    "htf_fvg_tap_lookback_bars": 24,
+    "htf_min_aligned": 2,
+    "killzones": ["asia", "london", "ny_am", "ny_pm", "off_session"],
+    "require_liquidity_sweep": true,
+    "sweep_type": "swing",
+    "sweep_lookback_bars": 24,
+    "confirmation_types": ["CHoCH", "CISD", "BOS"],
+    "confirmation_lookback_bars": 18,
+    "require_ltf_zone_tap": false,
+    "ltf_zone_tap_lookback_bars": 24,
+    "ltf_confirm_mode": "structure",
+    "ltf_confirm_lookback_bars": 24,
+    "ltf_min_aligned": 2
+  },
+  "entry": {
+    "entry_mode": "limit_retrace",
+    "array_types": ["FVG", "OB"],
+    "entry_level": "edge",
+    "max_wait_bars": 24,
+    "allow_multiple_open": false
+  },
+  "risk": {
+    "sl_mode": "swing_or_zone",
+    "sl_buffer_pct": 0.0005,
+    "tp_mode": "fixed_rr",
+    "rr_ratio": 10.0,
+    "opposing_liquidity_min_rr": 6.0,
+    "max_bars_in_trade": 1440,
+    "min_sl_pct": 0.0025,
+    "max_sl_pct": 0.015,
+    "risk_per_trade_pct": 1.0,
+    "initial_equity": 10000.0
+  },
+  "execution": {
+    "entry_fee_bps": 2.0,
+    "exit_fee_bps": 5.0,
+    "slippage_bps": 2.0
+  }
+}

@@ -1,0 +1,37 @@
+name: Hourly MEXC Paper Trade Scan
+
+on:
+  schedule:
+    # Run 2 minutes past every hour (UTC) so the latest 1H candle is closed
+    - cron: '2 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  paper-scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+
+      - name: Install minimal dependencies
+        run: pip install --upgrade pip && pip install ccxt pandas numpy pydantic
+
+      - name: Run MEXC Cross-Margin Paper Trade scan
+        run: python backend/scripts/paper_trader.py --top 30 --max-open 3 --workers 2
+
+      - name: Commit updated paper trade state and dashboard data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add paper_trading/ docs/data/dashboard.json
+          git diff --cached --quiet || (git commit -m "chore(paper): hourly scan update" && git push)

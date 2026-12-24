@@ -668,6 +668,7 @@ def run_backtest(
     config: StrategyConfig,
     extra_tfs: dict[str, pd.DataFrame] | None = None,
     _capture_pending: list[dict[str, Any]] | None = None,
+    _ignore_open_for_signals: bool = False,
 ) -> BacktestResult:
     """Execute a strict bar-by-bar simulation with zero future-bar reads."""
     n = len(ltf_df)
@@ -1649,6 +1650,8 @@ def run_backtest(
                         "tp_label": tp_label_l,
                     }
                 )
+            if _ignore_open_for_signals:
+                pending = None
             break
 
     # Mark any open trade remaining at end of data
@@ -1697,7 +1700,14 @@ def detect_latest_signal(
     if n < 30:
         return None
     captured: list[dict[str, Any]] = []
-    run_backtest(ltf_df, htf_df, config, extra_tfs=extra_tfs, _capture_pending=captured)
+    run_backtest(
+        ltf_df,
+        htf_df,
+        config,
+        extra_tfs=extra_tfs,
+        _capture_pending=captured,
+        _ignore_open_for_signals=True,
+    )
     if not captured:
         return None
     min_idx = max(0, n - max_age_bars)

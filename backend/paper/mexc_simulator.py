@@ -825,17 +825,15 @@ def _fetch_sym_pair(
     ex.symbols = sorted(markets.keys())
     ex.currencies_by_id = {}
     ex.currencies = {}
-    now_ms = int(time.time() * 1000)
     try:
         out: dict[str, pd.DataFrame] = {}
         for tf, lim in (("1d", 120), ("1h", 240)):
-            tf_ms = TIMEFRAME_SECONDS[tf] * 1000
-            since_ms = now_ms - (lim + 5) * tf_ms
             rows: list[list[float]] = []
             last_exc: Exception | None = None
             for attempt in range(4):
                 try:
-                    rows = ex.fetch_ohlcv(symbol, timeframe=tf, since=since_ms, limit=lim)
+                    # Omit `since` so MEXC always returns the latest `lim` candles up to now
+                    rows = ex.fetch_ohlcv(symbol, timeframe=tf, limit=lim)
                     if rows:
                         break
                 except Exception as exc:
@@ -938,7 +936,7 @@ def run_live_paper_scan(
         funding_rates_by_sym=funding_rates,
         config=cfg,
         now_sec=now_sec,
-        max_signal_age_bars=4,
+        max_signal_age_bars=12,
         build_charts=True,
     )
     _save_outputs(state, dashboard)

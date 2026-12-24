@@ -86,12 +86,11 @@ def _ticker_quote_volume(ticker: dict[str, Any]) -> float:
 
 
 def _fetch_single_tf(ex: ccxt.mexc, symbol: str, tf: str, limit: int) -> pd.DataFrame:
-    tf_ms = TIMEFRAME_SECONDS[tf] * 1000
-    since_ms = int(time.time() * 1000) - (limit + 5) * tf_ms
     last_exc: Exception | None = None
     for attempt in range(3):
         try:
-            rows = ex.fetch_ohlcv(symbol, timeframe=tf, since=since_ms, limit=limit)
+            # Omit `since` so MEXC always returns the latest `limit` candles up to now
+            rows = ex.fetch_ohlcv(symbol, timeframe=tf, limit=limit)
             if not rows:
                 raise RuntimeError("empty OHLCV")
             return clean_ohlcv_df(pd.DataFrame(rows, columns=OHLCV_COLUMNS)).tail(limit).reset_index(drop=True)

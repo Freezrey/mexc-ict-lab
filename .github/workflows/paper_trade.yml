@@ -2,8 +2,8 @@ name: Hourly MEXC Paper Trade Scan
 
 on:
   schedule:
-    # Run 2 minutes past every hour (UTC) so the latest 1H candle is closed
-    - cron: '2 * * * *'
+    # Off-peak every 30 min (UTC) to avoid top-of-hour GitHub cron congestion/drops
+    - cron: '17,47 * * * *'
   workflow_dispatch:
 
 permissions:

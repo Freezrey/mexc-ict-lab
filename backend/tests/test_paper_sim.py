@@ -255,3 +255,42 @@ def test_detect_latest_signal_parity_with_backtester():
     assert detected is not None
     assert detected["zone_id"] == last_sig["zone_id"]
     assert detected["entry_price"] == last_sig["entry_price"]
+
+
+def test_detect_latest_signal_not_blocked_by_ghost_historical_trade():
+    rng = np.random.default_rng(123)
+    start_ts = int(datetime(2025, 1, 2, 0, 0, tzinfo=timezone.utc).timestamp())
+    price = 50000.0
+    rows = []
+    for i in range(260):
+        move = rng.normal(np.sin(i / 10.0) * 180.0, 260.0)
+        o = price
+        c = max(1000.0, o + move)
+        h = max(o, c) + abs(rng.normal(120.0, 80.0))
+        l = max(500.0, min(o, c) - abs(rng.normal(120.0, 80.0)))
+        rows.append({"time": start_ts + i * 3600, "open": o, "high": h, "low": l, "close": c, "volume": 500.0})
+        price = c
+    df = pd.DataFrame(rows)
+    cfg = _base_cfg()
+    cfg.filters.use_htf_bias = False
+    cfg.filters.require_liquidity_sweep = False
+    cfg.filters.killzones = ["asia", "london", "ny_am", "ny_pm", "off_session"]
+    cfg.filters.confirmation_types = ["BOS", "CHoCH", "CISD"]
+    cfg.detector_params.swing_length = 3
+    cfg.risk.min_sl_pct = 0.0
+    cfg.risk.rr_ratio = 20.0  # force early simulated trades to stay open for a long time
+    cfg.risk.max_bars_in_trade = 168
+
+    cap_ghost: list[dict] = []
+    run_backtest(df, None, cfg, _capture_pending=cap_ghost, _ignore_open_for_signals=False)
+    cap_clean: list[dict] = []
+    run_backtest(df, None, cfg, _capture_pending=cap_clean, _ignore_open_for_signals=True)
+    assert len(cap_clean) > len(cap_ghost), "Expected _ignore_open_for_signals to reveal blocked signals"
+
+    # Find a signal present only when ghost open positions are ignored
+    ghost_ids = {s["zone_id"] for s in cap_ghost}
+    unblocked = [s for s in cap_clean if s["zone_id"] not in ghost_ids]
+    target = unblocked[-1]
+    cut_df = df.iloc[: target["signal_index"] + 1].reset_index(drop=True)
+    det = detect_latest_signal(cut_df, None, cfg, max_age_bars=1)
+    assert det is not None and det["zone_id"] == target["zone_id"]

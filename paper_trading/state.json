@@ -1,7 +1,7 @@
 {
   "version": 1,
   "started_at": 1798018801,
-  "last_scan_at": 1798116330,
+  "last_scan_at": 1798116426,
   "strategy_name": "ict_2022_1h_1d_filtered_50usd",
   "strategy_title": "ICT 2022 CE Filtered ($50 / $1 Risk, 4.5R)",
   "initial_equity": 50.0,
@@ -52,7 +52,7 @@
       "wallet": 50.0
     },
     {
-      "time": 1798116330,
+      "time": 1798116426,
       "equity": 50.0,
       "wallet": 50.0
     }
@@ -60,9 +60,7 @@
   "seen_signal_keys": [
     "BTW/USDT:USDT:fvg_48"
   ],
-  "skipped_notes": [
-    "BTW signal skipped: min lot forces $16.15 risk (> $1.35 cap)"
-  ],
+  "skipped_notes": [],
   "btc_macro": {
     "bias": "bearish",
     "close": 47042.2,
@@ -103,5 +101,5 @@
     "XRP/USDT:USDT",
     "ZEC/USDT:USDT"
   ],
-  "scan_count": 7
+  "scan_count": 8
 }

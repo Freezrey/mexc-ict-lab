@@ -1,7 +1,7 @@
 {
   "version": 1,
   "started_at": 1798018801,
-  "last_scan_at": 1798139806,
+  "last_scan_at": 1798155030,
   "strategy_name": "ict_2022_1h_1d_filtered_50usd",
   "strategy_title": "ICT 2022 CE Filtered ($50 / $1 Risk, 4.5R)",
   "initial_equity": 50.0,
@@ -30,7 +30,7 @@
       "zone_top": 171.99,
       "zone_bottom": 168.93,
       "signal_time": 1798135200,
-      "last_checked_time": 1798135200,
+      "last_checked_time": 1798149600,
       "expire_time": 1798200000,
       "entry_price": 170.46,
       "sl_price": 172.16199,
@@ -60,7 +60,7 @@
       "zone_top": 0.1695,
       "zone_bottom": 0.1647,
       "signal_time": 1798135200,
-      "last_checked_time": 1798135200,
+      "last_checked_time": 1798149600,
       "expire_time": 1798200000,
       "entry_price": 0.1671,
       "sl_price": 0.16967,
@@ -121,6 +121,11 @@
       "time": 1798139806,
       "equity": 50.0,
       "wallet": 50.0
+    },
+    {
+      "time": 1798155030,
+      "equity": 50.0,
+      "wallet": 50.0
     }
   ],
   "seen_signal_keys": [
@@ -129,9 +134,7 @@
     "TAO/USDT:USDT:ob_13",
     "ONDO/USDT:USDT:ob_13"
   ],
-  "skipped_notes": [
-    "BTW signal skipped: min lot forces $16.15 risk (> $1.35 cap)"
-  ],
+  "skipped_notes": [],
   "btc_macro": {
     "bias": "bearish",
     "close": 47042.2,
@@ -172,5 +175,5 @@
     "XRP/USDT:USDT",
     "ZEC/USDT:USDT"
   ],
-  "scan_count": 9
+  "scan_count": 10
 }

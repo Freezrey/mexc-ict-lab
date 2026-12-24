@@ -1,7 +1,7 @@
 {
   "version": 1,
   "started_at": 1798018801,
-  "last_scan_at": 1798116426,
+  "last_scan_at": 1798139806,
   "strategy_name": "ict_2022_1h_1d_filtered_50usd",
   "strategy_title": "ICT 2022 CE Filtered ($50 / $1 Risk, 4.5R)",
   "initial_equity": 50.0,
@@ -18,7 +18,68 @@
   "liquidated": false,
   "trade_seq": 1,
   "open_positions": [],
-  "pending_orders": [],
+  "pending_orders": [
+    {
+      "id": "P-1-TAO",
+      "symbol": "TAO/USDT:USDT",
+      "direction": "short",
+      "session": "ny_pm",
+      "htf_bias": "1d:bearish",
+      "zone_id": "ob_13",
+      "zone_type": "OB",
+      "zone_top": 171.99,
+      "zone_bottom": 168.93,
+      "signal_time": 1798135200,
+      "last_checked_time": 1798135200,
+      "expire_time": 1798200000,
+      "entry_price": 170.46,
+      "sl_price": 172.16199,
+      "tp_price": 162.801045,
+      "est_contracts": 58.0,
+      "est_notional_usd": 98.8668,
+      "max_leverage": 200.0,
+      "est_margin_usd": 0.4943,
+      "confirmation_kind": "CHoCH",
+      "sweep_side": "BSL",
+      "sweep_price": 171.99,
+      "entry_reason": "HTF 1d:bearish -> BSL sweep @ 171.88 -> CHoCH confirm -> Limit fill at 50% CE of OB (168.93-171.99)",
+      "sl_reason": "Above OB top (171.99) + 0.10% buffer",
+      "tp_reason": "Fixed 4.5R target (4.5x stop distance)",
+      "entry_label": "OB 50% CE",
+      "sl_anchor_label": "OB High +0.10%",
+      "tp_label": "4.5R"
+    },
+    {
+      "id": "P-1-ONDO",
+      "symbol": "ONDO/USDT:USDT",
+      "direction": "short",
+      "session": "ny_pm",
+      "htf_bias": "1d:bearish",
+      "zone_id": "ob_13",
+      "zone_type": "OB",
+      "zone_top": 0.1695,
+      "zone_bottom": 0.1647,
+      "signal_time": 1798135200,
+      "last_checked_time": 1798135200,
+      "expire_time": 1798200000,
+      "entry_price": 0.1671,
+      "sl_price": 0.16967,
+      "tp_price": 0.155537,
+      "est_contracts": 38.0,
+      "est_notional_usd": 63.498,
+      "max_leverage": 200.0,
+      "est_margin_usd": 0.3175,
+      "confirmation_kind": "CISD",
+      "sweep_side": "BSL",
+      "sweep_price": 0.1695,
+      "entry_reason": "HTF 1d:bearish -> BSL sweep @ 0.1671 -> CISD confirm -> Limit fill at 50% CE of OB (0.1647-0.1695)",
+      "sl_reason": "Above OB top (0.1695) + 0.10% buffer",
+      "tp_reason": "Fixed 4.5R target (4.5x stop distance)",
+      "entry_label": "OB 50% CE",
+      "sl_anchor_label": "OB High +0.10%",
+      "tp_label": "4.5R"
+    }
+  ],
   "closed_trades": [],
   "equity_curve": [
     {
@@ -55,12 +116,22 @@
       "time": 1798116426,
       "equity": 50.0,
       "wallet": 50.0
+    },
+    {
+      "time": 1798139806,
+      "equity": 50.0,
+      "wallet": 50.0
     }
   ],
   "seen_signal_keys": [
-    "BTW/USDT:USDT:fvg_48"
+    "BTW/USDT:USDT:fvg_48",
+    "BTW/USDT:USDT:fvg_45",
+    "TAO/USDT:USDT:ob_13",
+    "ONDO/USDT:USDT:ob_13"
   ],
-  "skipped_notes": [],
+  "skipped_notes": [
+    "BTW signal skipped: min lot forces $16.15 risk (> $1.35 cap)"
+  ],
   "btc_macro": {
     "bias": "bearish",
     "close": 47042.2,
@@ -73,6 +144,7 @@
     "AAVE/USDT:USDT",
     "ADA/USDT:USDT",
     "ARB/USDT:USDT",
+    "AVAX/USDT:USDT",
     "BNB/USDT:USDT",
     "BTC/USDT:USDT",
     "BTW/USDT:USDT",
@@ -81,10 +153,8 @@
     "ENA/USDT:USDT",
     "ETH/USDT:USDT",
     "HBAR/USDT:USDT",
-    "HOME/USDT:USDT",
     "HYPE/USDT:USDT",
     "INIT/USDT:USDT",
-    "INJ/USDT:USDT",
     "LINK/USDT:USDT",
     "NEAR/USDT:USDT",
     "ONDO/USDT:USDT",
@@ -97,9 +167,10 @@
     "SUI/USDT:USDT",
     "TAO/USDT:USDT",
     "UNI/USDT:USDT",
+    "VVV/USDT:USDT",
     "WLD/USDT:USDT",
     "XRP/USDT:USDT",
     "ZEC/USDT:USDT"
   ],
-  "scan_count": 8
+  "scan_count": 9
 }

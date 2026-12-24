@@ -1,7 +1,7 @@
 {
   "version": 1,
   "started_at": 1798018801,
-  "last_scan_at": 1798081433,
+  "last_scan_at": 1798110888,
   "strategy_name": "ict_2022_1h_1d_filtered_50usd",
   "strategy_title": "ICT 2022 CE Filtered ($50 / $1 Risk, 4.5R)",
   "initial_equity": 50.0,
@@ -45,6 +45,11 @@
       "time": 1798081433,
       "equity": 50.0,
       "wallet": 50.0
+    },
+    {
+      "time": 1798110888,
+      "equity": 50.0,
+      "wallet": 50.0
     }
   ],
   "seen_signal_keys": [],
@@ -77,7 +82,7 @@
     "NEAR/USDT:USDT",
     "ONDO/USDT:USDT",
     "PEPE/USDT:USDT",
-    "Q/USDT:USDT",
+    "PUMPFUN/USDT:USDT",
     "RIVER/USDT:USDT",
     "SKYAI/USDT:USDT",
     "SOL/USDT:USDT",
@@ -89,5 +94,5 @@
     "XRP/USDT:USDT",
     "ZEC/USDT:USDT"
   ],
-  "scan_count": 5
+  "scan_count": 6
 }

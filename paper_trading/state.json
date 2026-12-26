@@ -1,20 +1,20 @@
 {
   "version": 1,
   "started_at": 1798018801,
-  "last_scan_at": 1798236765,
+  "last_scan_at": 1798251652,
   "strategy_name": "ict_2022_1h_1d_filtered_50usd",
   "strategy_title": "ICT 2022 CE Filtered ($50 / $1 Risk, 4.5R)",
   "initial_equity": 50.0,
-  "wallet_balance": 47.90641577401657,
+  "wallet_balance": 47.90595297401657,
   "risk_usd": 1.0,
   "max_open": 3,
   "margin_mode": "cross",
   "leverage_mode": "max",
   "peak_equity": 50.0,
-  "max_drawdown_usd": 1.4173,
-  "max_drawdown_pct": 2.83,
+  "max_drawdown_usd": 1.5582,
+  "max_drawdown_pct": 3.12,
   "total_fees_usd": 0.10655435774342,
-  "total_funding_usd": 0.0008153734000000001,
+  "total_funding_usd": 0.0012781734000000002,
   "liquidated": false,
   "trade_seq": 5,
   "open_positions": [
@@ -30,8 +30,8 @@
       "zone_bottom": 0.16483,
       "signal_time": 1798164000,
       "entry_time": 1798171200,
-      "last_bar_time": 1798232400,
-      "last_funding_time": 1798214400,
+      "last_bar_time": 1798246800,
+      "last_funding_time": 1798243200,
       "entry_price": 0.166535,
       "sl_price": 0.147372,
       "tp_price": 0.252766,
@@ -44,7 +44,7 @@
       "initial_margin_usd": 0.433,
       "mmr": 0.01,
       "entry_fee_usd": 0.0017,
-      "funding_usd": 0.000914,
+      "funding_usd": 0.001377,
       "confirmation_kind": "CISD",
       "sweep_side": "SSL",
       "sweep_price": 0.14752,
@@ -54,12 +54,43 @@
       "entry_label": "FVG 50% CE",
       "sl_anchor_label": "Sweep Low -0.10%",
       "tp_label": "4.5R",
-      "mark_price": 0.17954,
-      "unrealized_pnl_usd": 0.6763,
-      "unrealized_r": 0.68
+      "mark_price": 0.17684,
+      "unrealized_pnl_usd": 0.5359,
+      "unrealized_r": 0.54
     }
   ],
-  "pending_orders": [],
+  "pending_orders": [
+    {
+      "id": "P-5-SKYAI",
+      "symbol": "SKYAI/USDT:USDT",
+      "direction": "long",
+      "session": "off_session",
+      "htf_bias": "1d:bullish",
+      "zone_id": "fvg_49",
+      "zone_type": "FVG",
+      "zone_top": 0.0836,
+      "zone_bottom": 0.08135,
+      "signal_time": 1798236000,
+      "last_checked_time": 1798236000,
+      "expire_time": 1798300800,
+      "entry_price": 0.082475,
+      "sl_price": 0.065255,
+      "tp_price": 0.159966,
+      "est_contracts": 5.0,
+      "est_notional_usd": 4.1237,
+      "max_leverage": 20.0,
+      "est_margin_usd": 0.2062,
+      "confirmation_kind": "CISD",
+      "sweep_side": "SSL",
+      "sweep_price": 0.06532,
+      "entry_reason": "HTF 1d:bullish -> SSL sweep @ 0.0718 -> CISD confirm -> Limit fill at 50% CE of FVG (0.0814-0.0836)",
+      "sl_reason": "Below swept low (0.0653) - 0.10% buffer (wider than FVG low 0.0814)",
+      "tp_reason": "Fixed 4.5R target (4.5x stop distance)",
+      "entry_label": "FVG 50% CE",
+      "sl_anchor_label": "Sweep Low -0.10%",
+      "tp_label": "4.5R"
+    }
+  ],
   "closed_trades": [
     {
       "id": 2,
@@ -265,6 +296,11 @@
       "time": 1798236765,
       "equity": 48.58,
       "wallet": 47.91
+    },
+    {
+      "time": 1798251652,
+      "equity": 48.44,
+      "wallet": 47.91
     }
   ],
   "seen_signal_keys": [
@@ -274,21 +310,23 @@
     "ONDO/USDT:USDT:ob_13",
     "SKYAI/USDT:USDT:fvg_44",
     "INIT/USDT:USDT:fvg_38",
-    "PEPE/USDT:USDT:ob_9"
+    "PEPE/USDT:USDT:ob_9",
+    "SKYAI/USDT:USDT:fvg_49"
   ],
   "skipped_notes": [],
   "btc_macro": {
     "bias": "bullish",
-    "close": 49185.3,
-    "ema": 48512.95,
+    "close": 49879.3,
+    "ema": 48643.08,
     "tf": "1d",
     "ema_period": 20,
-    "bar_time": 1798070400
+    "bar_time": 1798156800
   },
   "watchlist": [
     "AAVE/USDT:USDT",
     "ADA/USDT:USDT",
     "ARB/USDT:USDT",
+    "AT/USDT:USDT",
     "AVAX/USDT:USDT",
     "BNB/USDT:USDT",
     "BTC/USDT:USDT",
@@ -314,9 +352,8 @@
     "TAO/USDT:USDT",
     "UNI/USDT:USDT",
     "WLD/USDT:USDT",
-    "XLM/USDT:USDT",
     "XRP/USDT:USDT",
     "ZEC/USDT:USDT"
   ],
-  "scan_count": 14
+  "scan_count": 15
 }

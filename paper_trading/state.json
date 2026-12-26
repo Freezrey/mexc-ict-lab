@@ -1,20 +1,20 @@
 {
   "version": 1,
   "started_at": 1798018801,
-  "last_scan_at": 1798251652,
+  "last_scan_at": 1798275974,
   "strategy_name": "ict_2022_1h_1d_filtered_50usd",
   "strategy_title": "ICT 2022 CE Filtered ($50 / $1 Risk, 4.5R)",
   "initial_equity": 50.0,
-  "wallet_balance": 47.90595297401657,
+  "wallet_balance": 47.90546633201657,
   "risk_usd": 1.0,
   "max_open": 3,
   "margin_mode": "cross",
   "leverage_mode": "max",
   "peak_equity": 50.0,
-  "max_drawdown_usd": 1.5582,
-  "max_drawdown_pct": 3.12,
+  "max_drawdown_usd": 1.5904,
+  "max_drawdown_pct": 3.18,
   "total_fees_usd": 0.10655435774342,
-  "total_funding_usd": 0.0012781734000000002,
+  "total_funding_usd": 0.0017648154000000002,
   "liquidated": false,
   "trade_seq": 5,
   "open_positions": [
@@ -30,8 +30,8 @@
       "zone_bottom": 0.16483,
       "signal_time": 1798164000,
       "entry_time": 1798171200,
-      "last_bar_time": 1798246800,
-      "last_funding_time": 1798243200,
+      "last_bar_time": 1798272000,
+      "last_funding_time": 1798272000,
       "entry_price": 0.166535,
       "sl_price": 0.147372,
       "tp_price": 0.252766,
@@ -44,7 +44,7 @@
       "initial_margin_usd": 0.433,
       "mmr": 0.01,
       "entry_fee_usd": 0.0017,
-      "funding_usd": 0.001377,
+      "funding_usd": 0.001864,
       "confirmation_kind": "CISD",
       "sweep_side": "SSL",
       "sweep_price": 0.14752,
@@ -54,9 +54,9 @@
       "entry_label": "FVG 50% CE",
       "sl_anchor_label": "Sweep Low -0.10%",
       "tp_label": "4.5R",
-      "mark_price": 0.17684,
-      "unrealized_pnl_usd": 0.5359,
-      "unrealized_r": 0.54
+      "mark_price": 0.17623,
+      "unrealized_pnl_usd": 0.5041,
+      "unrealized_r": 0.51
     }
   ],
   "pending_orders": [
@@ -71,7 +71,7 @@
       "zone_top": 0.0836,
       "zone_bottom": 0.08135,
       "signal_time": 1798236000,
-      "last_checked_time": 1798236000,
+      "last_checked_time": 1798272000,
       "expire_time": 1798300800,
       "entry_price": 0.082475,
       "sl_price": 0.065255,
@@ -301,6 +301,11 @@
       "time": 1798251652,
       "equity": 48.44,
       "wallet": 47.91
+    },
+    {
+      "time": 1798275974,
+      "equity": 48.41,
+      "wallet": 47.91
     }
   ],
   "seen_signal_keys": [
@@ -324,7 +329,6 @@
   },
   "watchlist": [
     "AAVE/USDT:USDT",
-    "ADA/USDT:USDT",
     "ARB/USDT:USDT",
     "AT/USDT:USDT",
     "AVAX/USDT:USDT",
@@ -340,10 +344,11 @@
     "INJ/USDT:USDT",
     "LINK/USDT:USDT",
     "LIT/USDT:USDT",
+    "LTC/USDT:USDT",
+    "MOVE/USDT:USDT",
     "NEAR/USDT:USDT",
     "ONDO/USDT:USDT",
     "PEPE/USDT:USDT",
-    "PUMPFUN/USDT:USDT",
     "RIVER/USDT:USDT",
     "SKYAI/USDT:USDT",
     "SOL/USDT:USDT",
@@ -355,5 +360,5 @@
     "XRP/USDT:USDT",
     "ZEC/USDT:USDT"
   ],
-  "scan_count": 15
+  "scan_count": 16
 }

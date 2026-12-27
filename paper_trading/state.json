@@ -1,11 +1,11 @@
 {
   "version": 1,
   "started_at": 1798018801,
-  "last_scan_at": 1798326139,
+  "last_scan_at": 1798338832,
   "strategy_name": "ict_2022_1h_1d_filtered_50usd",
   "strategy_title": "ICT 2022 CE Filtered ($50 / $1 Risk, 4.5R)",
   "initial_equity": 50.0,
-  "wallet_balance": 47.905042974016574,
+  "wallet_balance": 47.904577366016575,
   "risk_usd": 1.0,
   "max_open": 3,
   "margin_mode": "cross",
@@ -14,7 +14,7 @@
   "max_drawdown_usd": 2.3278,
   "max_drawdown_pct": 4.66,
   "total_fees_usd": 0.10655435774342,
-  "total_funding_usd": 0.0021881734000000004,
+  "total_funding_usd": 0.0026537814,
   "liquidated": false,
   "trade_seq": 5,
   "open_positions": [
@@ -30,8 +30,8 @@
       "zone_bottom": 0.16483,
       "signal_time": 1798164000,
       "entry_time": 1798171200,
-      "last_bar_time": 1798322400,
-      "last_funding_time": 1798300800,
+      "last_bar_time": 1798333200,
+      "last_funding_time": 1798329600,
       "entry_price": 0.166535,
       "sl_price": 0.147372,
       "tp_price": 0.252766,
@@ -44,7 +44,7 @@
       "initial_margin_usd": 0.433,
       "mmr": 0.01,
       "entry_fee_usd": 0.0017,
-      "funding_usd": 0.002287,
+      "funding_usd": 0.002753,
       "confirmation_kind": "CISD",
       "sweep_side": "SSL",
       "sweep_price": 0.14752,
@@ -54,9 +54,9 @@
       "entry_label": "FVG 50% CE",
       "sl_anchor_label": "Sweep Low -0.10%",
       "tp_label": "4.5R",
-      "mark_price": 0.17838,
-      "unrealized_pnl_usd": 0.6159,
-      "unrealized_r": 0.62
+      "mark_price": 0.17734,
+      "unrealized_pnl_usd": 0.5619,
+      "unrealized_r": 0.56
     }
   ],
   "pending_orders": [],
@@ -290,6 +290,11 @@
       "time": 1798326139,
       "equity": 48.52,
       "wallet": 47.91
+    },
+    {
+      "time": 1798338832,
+      "equity": 48.47,
+      "wallet": 47.9
     }
   ],
   "seen_signal_keys": [
@@ -305,16 +310,15 @@
   "skipped_notes": [],
   "btc_macro": {
     "bias": "bullish",
-    "close": 49879.3,
-    "ema": 48643.08,
+    "close": 49324.5,
+    "ema": 48707.97,
     "tf": "1d",
     "ema_period": 20,
-    "bar_time": 1798156800
+    "bar_time": 1798243200
   },
   "watchlist": [
     "AAVE/USDT:USDT",
     "ARB/USDT:USDT",
-    "AT/USDT:USDT",
     "AVAX/USDT:USDT",
     "BLESS/USDT:USDT",
     "BNB/USDT:USDT",
@@ -324,6 +328,7 @@
     "DOT/USDT:USDT",
     "ENA/USDT:USDT",
     "ETH/USDT:USDT",
+    "EVAA/USDT:USDT",
     "HYPE/USDT:USDT",
     "INIT/USDT:USDT",
     "INJ/USDT:USDT",
@@ -343,5 +348,5 @@
     "XRP/USDT:USDT",
     "ZEC/USDT:USDT"
   ],
-  "scan_count": 19
+  "scan_count": 20
 }

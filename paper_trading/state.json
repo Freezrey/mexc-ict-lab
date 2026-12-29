@@ -1,7 +1,7 @@
 {
   "version": 1,
   "started_at": 1798018801,
-  "last_scan_at": 1798567151,
+  "last_scan_at": 1798587318,
   "strategy_name": "ict_2022_1h_1d_filtered_50usd",
   "strategy_title": "ICT 2022 CE Filtered ($50 / $1 Risk, 4.5R)",
   "initial_equity": 50.0,
@@ -30,7 +30,7 @@
       "zone_bottom": 0.16483,
       "signal_time": 1798164000,
       "entry_time": 1798171200,
-      "last_bar_time": 1798560000,
+      "last_bar_time": 1798581600,
       "last_funding_time": 1798560000,
       "entry_price": 0.166535,
       "sl_price": 0.147372,
@@ -54,9 +54,9 @@
       "entry_label": "FVG 50% CE",
       "sl_anchor_label": "Sweep Low -0.10%",
       "tp_label": "4.5R",
-      "mark_price": 0.17456,
-      "unrealized_pnl_usd": 0.4173,
-      "unrealized_r": 0.42
+      "mark_price": 0.16818,
+      "unrealized_pnl_usd": 0.0855,
+      "unrealized_r": 0.09
     }
   ],
   "pending_orders": [],
@@ -340,6 +340,11 @@
       "time": 1798567151,
       "equity": 48.32,
       "wallet": 47.9
+    },
+    {
+      "time": 1798587318,
+      "equity": 47.99,
+      "wallet": 47.9
     }
   ],
   "seen_signal_keys": [
@@ -364,7 +369,7 @@
   },
   "watchlist": [
     "AAVE/USDT:USDT",
-    "AVAX/USDT:USDT",
+    "ARB/USDT:USDT",
     "BLESS/USDT:USDT",
     "BNB/USDT:USDT",
     "BTC/USDT:USDT",
@@ -395,5 +400,5 @@
     "XRP/USDT:USDT",
     "ZEC/USDT:USDT"
   ],
-  "scan_count": 29
+  "scan_count": 30
 }

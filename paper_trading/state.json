@@ -1,11 +1,11 @@
 {
   "version": 1,
   "started_at": 1798018801,
-  "last_scan_at": 1798697799,
+  "last_scan_at": 1798727964,
   "strategy_name": "ict_2022_1h_1d_filtered_50usd",
   "strategy_title": "ICT 2022 CE Filtered ($50 / $1 Risk, 4.5R)",
   "initial_equity": 50.0,
-  "wallet_balance": 46.845444079300286,
+  "wallet_balance": 46.844988325300285,
   "risk_usd": 1.0,
   "max_open": 3,
   "margin_mode": "cross",
@@ -14,7 +14,7 @@
   "max_drawdown_usd": 2.9271,
   "max_drawdown_pct": 5.85,
   "total_fees_usd": 0.15061962185972,
-  "total_funding_usd": 0.008163571400000002,
+  "total_funding_usd": 0.008619325400000002,
   "liquidated": false,
   "trade_seq": 6,
   "open_positions": [
@@ -30,8 +30,8 @@
       "zone_bottom": 0.16483,
       "signal_time": 1798164000,
       "entry_time": 1798171200,
-      "last_bar_time": 1798693200,
-      "last_funding_time": 1798675200,
+      "last_bar_time": 1798722000,
+      "last_funding_time": 1798704000,
       "entry_price": 0.166535,
       "sl_price": 0.147372,
       "tp_price": 0.252766,
@@ -44,7 +44,7 @@
       "initial_margin_usd": 0.433,
       "mmr": 0.01,
       "entry_fee_usd": 0.0017,
-      "funding_usd": 0.008262,
+      "funding_usd": 0.008718,
       "confirmation_kind": "CISD",
       "sweep_side": "SSL",
       "sweep_price": 0.14752,
@@ -54,9 +54,9 @@
       "entry_label": "FVG 50% CE",
       "sl_anchor_label": "Sweep Low -0.10%",
       "tp_label": "4.5R",
-      "mark_price": 0.17091,
-      "unrealized_pnl_usd": 0.2275,
-      "unrealized_r": 0.23
+      "mark_price": 0.17853,
+      "unrealized_pnl_usd": 0.6237,
+      "unrealized_r": 0.63
     }
   ],
   "pending_orders": [],
@@ -416,6 +416,11 @@
       "time": 1798697799,
       "equity": 47.07,
       "wallet": 46.85
+    },
+    {
+      "time": 1798727964,
+      "equity": 47.47,
+      "wallet": 46.84
     }
   ],
   "seen_signal_keys": [
@@ -442,25 +447,25 @@
   "watchlist": [
     "AAVE/USDT:USDT",
     "ADA/USDT:USDT",
-    "ALGO/USDT:USDT",
-    "BANANA/USDT:USDT",
     "BLESS/USDT:USDT",
     "BNB/USDT:USDT",
     "BTC/USDT:USDT",
     "BTW/USDT:USDT",
     "DOGE/USDT:USDT",
     "ENA/USDT:USDT",
+    "ENJ/USDT:USDT",
     "ETH/USDT:USDT",
     "HYPE/USDT:USDT",
     "INIT/USDT:USDT",
     "INJ/USDT:USDT",
     "LINK/USDT:USDT",
+    "LTC/USDT:USDT",
     "MAGMA/USDT:USDT",
     "NEAR/USDT:USDT",
     "ONDO/USDT:USDT",
     "PEPE/USDT:USDT",
     "PUMPFUN/USDT:USDT",
-    "RED/USDT:USDT",
+    "QNT/USDT:USDT",
     "RIVER/USDT:USDT",
     "SKYAI/USDT:USDT",
     "SOL/USDT:USDT",
@@ -472,5 +477,5 @@
     "XRP/USDT:USDT",
     "ZEC/USDT:USDT"
   ],
-  "scan_count": 35
+  "scan_count": 36
 }

@@ -1,11 +1,11 @@
 {
   "version": 1,
   "started_at": 1798018801,
-  "last_scan_at": 1798656212,
+  "last_scan_at": 1798675452,
   "strategy_name": "ict_2022_1h_1d_filtered_50usd",
   "strategy_title": "ICT 2022 CE Filtered ($50 / $1 Risk, 4.5R)",
   "initial_equity": 50.0,
-  "wallet_balance": 47.89957387401658,
+  "wallet_balance": 47.88712801401658,
   "risk_usd": 1.0,
   "max_open": 3,
   "margin_mode": "cross",
@@ -13,10 +13,10 @@
   "peak_equity": 50.0,
   "max_drawdown_usd": 2.3278,
   "max_drawdown_pct": 4.66,
-  "total_fees_usd": 0.10655435774342,
+  "total_fees_usd": 0.11900021774342,
   "total_funding_usd": 0.007657273400000001,
   "liquidated": false,
-  "trade_seq": 5,
+  "trade_seq": 6,
   "open_positions": [
     {
       "id": 3,
@@ -30,7 +30,7 @@
       "zone_bottom": 0.16483,
       "signal_time": 1798164000,
       "entry_time": 1798171200,
-      "last_bar_time": 1798650000,
+      "last_bar_time": 1798671600,
       "last_funding_time": 1798646400,
       "entry_price": 0.166535,
       "sl_price": 0.147372,
@@ -54,14 +54,12 @@
       "entry_label": "FVG 50% CE",
       "sl_anchor_label": "Sweep Low -0.10%",
       "tp_label": "4.5R",
-      "mark_price": 0.1956,
-      "unrealized_pnl_usd": 1.5114,
-      "unrealized_r": 1.52
-    }
-  ],
-  "pending_orders": [
+      "mark_price": 0.19426,
+      "unrealized_pnl_usd": 1.4417,
+      "unrealized_r": 1.45
+    },
     {
-      "id": "P-5-LINK",
+      "id": 5,
       "symbol": "LINK/USDT:USDT",
       "direction": "short",
       "session": "off_session",
@@ -71,15 +69,22 @@
       "zone_top": 7.507,
       "zone_bottom": 7.488,
       "signal_time": 1798646400,
-      "last_checked_time": 1798646400,
-      "expire_time": 1798711200,
+      "entry_time": 1798668000,
+      "last_bar_time": 1798668000,
+      "last_funding_time": 1798668000,
       "entry_price": 7.4975,
       "sl_price": 7.61761,
       "tp_price": 6.957005,
-      "est_contracts": 83.0,
-      "est_notional_usd": 62.2293,
+      "risk_usd": 0.9969,
+      "contracts": 83.0,
+      "contract_size": 0.1,
+      "base_qty": 8.3,
+      "notional_usd": 62.2293,
       "max_leverage": 200.0,
-      "est_margin_usd": 0.3111,
+      "initial_margin_usd": 0.3111,
+      "mmr": 0.0023,
+      "entry_fee_usd": 0.0124,
+      "funding_usd": 0.0,
       "confirmation_kind": "CISD",
       "sweep_side": "BSL",
       "sweep_price": 7.61,
@@ -88,9 +93,13 @@
       "tp_reason": "Fixed 4.5R target (4.5x stop distance)",
       "entry_label": "FVG 50% CE",
       "sl_anchor_label": "Sweep High +0.10%",
-      "tp_label": "4.5R"
+      "tp_label": "4.5R",
+      "mark_price": 7.638,
+      "unrealized_pnl_usd": -1.1662,
+      "unrealized_r": -1.17
     }
   ],
+  "pending_orders": [],
   "closed_trades": [
     {
       "id": 2,
@@ -391,6 +400,11 @@
       "time": 1798656212,
       "equity": 49.41,
       "wallet": 47.9
+    },
+    {
+      "time": 1798675452,
+      "equity": 48.16,
+      "wallet": 47.89
     }
   ],
   "seen_signal_keys": [
@@ -407,18 +421,19 @@
   ],
   "skipped_notes": [],
   "btc_macro": {
-    "bias": "bearish",
-    "close": 48052.3,
-    "ema": 48712.82,
+    "bias": "bullish",
+    "close": 49979.8,
+    "ema": 48833.51,
     "tf": "1d",
     "ema_period": 20,
-    "bar_time": 1798502400
+    "bar_time": 1798588800
   },
   "watchlist": [
     "AAVE/USDT:USDT",
+    "ADA/USDT:USDT",
     "ALGO/USDT:USDT",
-    "ARB/USDT:USDT",
     "BANANA/USDT:USDT",
+    "BNB/USDT:USDT",
     "BTC/USDT:USDT",
     "BTW/USDT:USDT",
     "DOGE/USDT:USDT",
@@ -429,7 +444,6 @@
     "INIT/USDT:USDT",
     "INJ/USDT:USDT",
     "LINK/USDT:USDT",
-    "LTC/USDT:USDT",
     "MAGMA/USDT:USDT",
     "NEAR/USDT:USDT",
     "ONDO/USDT:USDT",
@@ -447,5 +461,5 @@
     "XRP/USDT:USDT",
     "ZEC/USDT:USDT"
   ],
-  "scan_count": 33
+  "scan_count": 34
 }

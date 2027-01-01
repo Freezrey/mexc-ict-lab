@@ -1,7 +1,7 @@
 {
   "version": 1,
   "started_at": 1798018801,
-  "last_scan_at": 1798825569,
+  "last_scan_at": 1798844132,
   "strategy_name": "ict_2022_1h_1d_filtered_50usd",
   "strategy_title": "ICT 2022 CE Filtered ($50 / $1 Risk, 4.5R)",
   "initial_equity": 50.0,
@@ -30,7 +30,7 @@
       "zone_top": 0.12139,
       "zone_bottom": 0.12095,
       "signal_time": 1798790400,
-      "last_checked_time": 1798819200,
+      "last_checked_time": 1798837200,
       "expire_time": 1798855200,
       "entry_price": 0.12117,
       "sl_price": 0.12008,
@@ -60,7 +60,7 @@
       "zone_top": 34.715,
       "zone_bottom": 34.376,
       "signal_time": 1798790400,
-      "last_checked_time": 1798790400,
+      "last_checked_time": 1798837200,
       "expire_time": 1798855200,
       "entry_price": 34.5455,
       "sl_price": 33.89607,
@@ -507,6 +507,11 @@
       "time": 1798825569,
       "equity": 48.03,
       "wallet": 48.03
+    },
+    {
+      "time": 1798844132,
+      "equity": 48.03,
+      "wallet": 48.03
     }
   ],
   "seen_signal_keys": [
@@ -545,24 +550,24 @@
     "ENA/USDT:USDT",
     "ETH/USDT:USDT",
     "FARTCOIN/USDT:USDT",
-    "HOME/USDT:USDT",
     "HYPE/USDT:USDT",
+    "INJ/USDT:USDT",
     "LINK/USDT:USDT",
     "MAGMA/USDT:USDT",
     "NEAR/USDT:USDT",
-    "ONDO/USDT:USDT",
     "PEPE/USDT:USDT",
     "PUMPFUN/USDT:USDT",
     "QNT/USDT:USDT",
-    "RIVER/USDT:USDT",
+    "SKYAI/USDT:USDT",
     "SOL/USDT:USDT",
     "STRK/USDT:USDT",
     "SUI/USDT:USDT",
     "TAO/USDT:USDT",
+    "UNI/USDT:USDT",
     "VVV/USDT:USDT",
     "WLD/USDT:USDT",
     "XRP/USDT:USDT",
     "ZEC/USDT:USDT"
   ],
-  "scan_count": 40
+  "scan_count": 41
 }

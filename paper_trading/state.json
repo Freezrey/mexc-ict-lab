@@ -1,7 +1,7 @@
 {
   "version": 1,
   "started_at": 1798018801,
-  "last_scan_at": 1798860516,
+  "last_scan_at": 1798887081,
   "strategy_name": "ict_2022_1h_1d_filtered_50usd",
   "strategy_title": "ICT 2022 CE Filtered ($50 / $1 Risk, 4.5R)",
   "initial_equity": 50.0,
@@ -18,7 +18,38 @@
   "liquidated": false,
   "trade_seq": 7,
   "open_positions": [],
-  "pending_orders": [],
+  "pending_orders": [
+    {
+      "id": "P-7-BNB",
+      "symbol": "BNB/USDT:USDT",
+      "direction": "short",
+      "session": "off_session",
+      "htf_bias": "1d:bearish",
+      "zone_id": "fvg_23",
+      "zone_type": "FVG",
+      "zone_top": 461.79,
+      "zone_bottom": 455.08,
+      "signal_time": 1798862400,
+      "last_checked_time": 1798862400,
+      "expire_time": 1798927200,
+      "entry_price": 458.435,
+      "sl_price": 466.95649,
+      "tp_price": 420.088295,
+      "est_contracts": 11.0,
+      "est_notional_usd": 50.4278,
+      "max_leverage": 200.0,
+      "est_margin_usd": 0.2521,
+      "confirmation_kind": "CISD",
+      "sweep_side": "BSL",
+      "sweep_price": 466.49,
+      "entry_reason": "HTF 1d:bearish -> BSL sweep @ 466.30 -> CISD confirm -> Limit fill at 50% CE of FVG (455.08-461.79)",
+      "sl_reason": "Above swept high (466.49) + 0.10% buffer (wider than FVG high 461.79)",
+      "tp_reason": "Fixed 4.5R target (4.5x stop distance)",
+      "entry_label": "FVG 50% CE",
+      "sl_anchor_label": "Sweep High +0.10%",
+      "tp_label": "4.5R"
+    }
+  ],
   "closed_trades": [
     {
       "id": 2,
@@ -502,6 +533,11 @@
       "time": 1798860516,
       "equity": 46.94,
       "wallet": 46.94
+    },
+    {
+      "time": 1798887081,
+      "equity": 46.94,
+      "wallet": 46.94
     }
   ],
   "seen_signal_keys": [
@@ -516,7 +552,8 @@
     "VVV/USDT:USDT:ob_13",
     "LINK/USDT:USDT:fvg_31",
     "ENA/USDT:USDT:fvg_44",
-    "VVV/USDT:USDT:ob_12"
+    "VVV/USDT:USDT:ob_12",
+    "BNB/USDT:USDT:fvg_23"
   ],
   "skipped_notes": [],
   "btc_macro": {
@@ -530,8 +567,8 @@
   "watchlist": [
     "AAVE/USDT:USDT",
     "ADA/USDT:USDT",
-    "ARB/USDT:USDT",
     "AVAX/USDT:USDT",
+    "BAN/USDT:USDT",
     "BANANA/USDT:USDT",
     "BNB/USDT:USDT",
     "BTC/USDT:USDT",
@@ -540,7 +577,6 @@
     "ENA/USDT:USDT",
     "ETH/USDT:USDT",
     "FARTCOIN/USDT:USDT",
-    "HBAR/USDT:USDT",
     "HYPE/USDT:USDT",
     "INJ/USDT:USDT",
     "LINK/USDT:USDT",
@@ -554,10 +590,11 @@
     "STRK/USDT:USDT",
     "SUI/USDT:USDT",
     "TAO/USDT:USDT",
+    "UNI/USDT:USDT",
     "VVV/USDT:USDT",
     "WLD/USDT:USDT",
     "XRP/USDT:USDT",
     "ZEC/USDT:USDT"
   ],
-  "scan_count": 42
+  "scan_count": 43
 }
